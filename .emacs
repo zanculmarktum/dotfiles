@@ -815,7 +815,10 @@ Also add to `exec-path' if ADD-EXEC-PATH is non-nil."
   (setq company-idle-delay 0))
 
 (use-package eglot-java
-  :ensure t)
+  :ensure t
+  :init
+  (setq eglot-java-eglot-server-programs-manual-updates t)
+  (setq eglot-java-server-install-dir "/opt/jdt-language-server"))
 (when (display-graphic-p)
   (add-hook 'java-mode-hook 'eglot-java-mode)
   (add-hook 'java-mode-hook 'trust-manager-mode))
@@ -886,7 +889,8 @@ Also add to `exec-path' if ADD-EXEC-PATH is non-nil."
                                      Man-mode
                                      completion-list-mode
                                      special-mode
-                                     treemacs-mode)))
+                                     treemacs-mode
+                                     eww-mode)))
            (not (minibufferp)))
           (display-line-numbers-mode)))
     (global-display-line-numbers-mode)))
@@ -954,12 +958,14 @@ Also add to `exec-path' if ADD-EXEC-PATH is non-nil."
 ;;(add-to-list 'term-file-aliases '("alacritty" . "xterm"))
 
 ;; Set CC Mode indentation
-(add-hook 'c-mode-common-hook (lambda ()
-                                (setq c-basic-offset 4)))
+;; (add-hook 'c-mode-common-hook (lambda ()
+;;                                 (setq c-basic-offset 4)))
+(setq c-basic-offset 4)
 
 ;; Set sh-script mode indentation
-(add-hook 'sh-mode-hook (lambda ()
-                          (setq sh-basic-offset 2)))
+;; (add-hook 'sh-mode-hook (lambda ()
+;;                           (setq sh-basic-offset 2)))
+(setq sh-basic-offset 2)
 
 ;; Fix TRAMP hanging
 (setq tramp-shell-prompt-pattern (concat "\\(?:^\\|\r\\)"
@@ -1062,9 +1068,6 @@ Also add to `exec-path' if ADD-EXEC-PATH is non-nil."
 ;; Sort completion candidates historically
 (setq completions-sort 'historical)
 
-;; Disable line number in eww
-(add-hook 'eww-mode-hook #'(lambda () (display-line-numbers-mode 0)))
-
 ;; Remember a list of recent files
 (recentf-mode 1)
 
@@ -1075,3 +1078,9 @@ Also add to `exec-path' if ADD-EXEC-PATH is non-nil."
 
 ;; Search preview height
 (setq search-slow-window-lines 10)
+
+;; Fix rxvt `M-<up>' and `M-<down>' keybinding issues
+(add-hook 'tty-setup-hook
+          #'(lambda ()
+              (define-key input-decode-map "\e\e[A" [(meta up)])
+              (define-key input-decode-map "\e\e[B" [(meta down)])))
