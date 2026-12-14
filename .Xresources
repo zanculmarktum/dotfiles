@@ -7,10 +7,10 @@ Xft.hintstyle: hintslight
 Xft.lcdfilter: lcddefault
 
 ! URxvt
-URxvt.font:           -misc-fixed-medium-r-normal--13-*-*-*-*-*-*-*
-URxvt.boldFont:       -misc-fixed-medium-r-normal--13-*-*-*-*-*-*-*
-URxvt.italicFont:     -misc-fixed-medium-o-normal--13-*-*-*-*-*-*-*
-URxvt.boldItalicFont: -misc-fixed-medium-o-normal--13-*-*-*-*-*-*-*
+URxvt.font:           -misc-fixed-medium-r-normal--13-*-*-*-*-*-*-*,xft:Noto Sans Mono CJK JP:size=20:antialias=true
+URxvt.boldFont:       -misc-fixed-medium-r-normal--13-*-*-*-*-*-*-*,xft:Noto Sans Mono CJK JP:size=20:antialias=true
+URxvt.italicFont:     -misc-fixed-medium-o-normal--13-*-*-*-*-*-*-*,xft:Noto Sans Mono CJK JP:size=20:antialias=true
+URxvt.boldItalicFont: -misc-fixed-medium-o-normal--13-*-*-*-*-*-*-*,xft:Noto Sans Mono CJK JP:size=20:antialias=true
 !URxvt.font:     xft:Meslo LG S:size=8:antialias=true
 !URxvt.boldFont: xft:Meslo LG S:bold:size=8:antialias=true
 !URxvt.letterSpace: -1
@@ -49,17 +49,27 @@ URxvt.scrollWithBuffer: true
 URxvt.scrollTtyKeypress: true
 
 ! XTerm
-XTerm*allowBoldFonts: true
+XTerm*allowBoldFonts: false
 XTerm*locale: true
-XTerm*faceName: Terminus:size=9
+!XTerm*faceName: xft:Terminus:size=9
+XTerm*faceName: x:fixed
+XTerm*faceSize: 12.0
 XTerm*borderWidth: 0
 XTerm*eightBitInput: false
 XTerm*VT100.translations: #override <Btn1Up>: select-end(PRIMARY, CLIPBOARD, CUT_BUFFER0)
 !XTerm*selectToClipboard: true
+XTerm*VT100.eightBitInput: false
+XTerm*vt100.formatOtherKeys: 1
 
 ! xfd
 !xfd*Background: #002b36
 !xfd*Foreground: #839496
+
+! sxiv
+Sxiv.font: MiscFixed-10
+
+! nsxiv
+Nsxiv.bar.font: MiscFixed-10
 
 !nord colorscheme
 ! special
