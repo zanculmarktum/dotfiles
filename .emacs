@@ -1079,8 +1079,9 @@ Also add to `exec-path' if ADD-EXEC-PATH is non-nil."
 ;; Search preview height
 (setq search-slow-window-lines 10)
 
-;; Fix rxvt `M-<up>' and `M-<down>' keybinding issues
+;; Fix rxvt keybinding issues
 (add-hook 'tty-setup-hook
           #'(lambda ()
               (define-key input-decode-map "\e\e[A" [(meta up)])
-              (define-key input-decode-map "\e\e[B" [(meta down)])))
+              (define-key input-decode-map "\e\e[B" [(meta down)])
+              (define-key input-decode-map "\e[8^" [(control end)])))
