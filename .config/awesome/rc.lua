@@ -309,7 +309,7 @@ awful.keyboard.append_global_keybindings({
                           cwd = ""
                       end
                   end
-                  awful.spawn({ awful.util.shell, "-c", "cd " .. cwd .. " && " .. terminal })
+                  awful.spawn({ awful.util.shell, "-c", "cd " .. cwd:gsub("[ 	'\"]", "\\%1") .. " && " .. terminal })
               end,
               {description = "open a terminal", group = "launcher"}),
     awful.key({ modkey },            "r",     function () awful.screen.focused().mypromptbox:run() end,
